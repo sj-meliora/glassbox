@@ -1,15 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="Glassbox">
-  <!-- 테서랙트: 선으로만 그린 바깥 상자 안에 작은 상자가 들어 있고, 두 상자의 꼭짓점을 서로 잇는다 -->
-  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
-    <!-- 바깥 상자와 안쪽 상자의 꼭짓점을 잇는 선: 옅게 비치게 하지 않고 밝은 파란색으로 또렷하게 긋는다 -->
-    <path d="M11 3l5.2 9.8M37 3l-9.8 9.8M37 29l-9.8-5.2M11 29l5.2-5.2M3 11l9.8 5.2M29 11l-5.2 5.2M29 37l-5.2-9.8M3 37l9.8-9.8" stroke="#6f93e6" stroke-width="1.2"/>
-    <!-- 바깥 상자의 뒷면과 옆 모서리 -->
-    <path d="M11 3h26v26H11zM3 11l8-8M29 11l8-8M29 37l8-8M3 37l8-8" stroke="#2757c9" stroke-width="1.8"/>
-  </g>
-  <!-- 안쪽 상자: 윗면, 오른쪽 면, 앞면 -->
-  <path d="M12.8 16.2l3.4-3.4h11l-3.4 3.4z" fill="#6f93e6"/>
-  <path d="M23.8 16.2l3.4-3.4v11l-3.4 3.4z" fill="#1b3f96"/>
-  <path d="M12.8 16.2h11v11h-11z" fill="#2757c9"/>
-  <!-- 바깥 상자의 앞면 -->
-  <path d="M3 11h26v26H3z" fill="#2757c9" fill-opacity="0.07" stroke="#2757c9" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- 유리 상자: 바깥 정육면체는 선으로만 그려서 안이 들여다보이게 한다 -->
+  <path d="M4.0 7.2L24.9 3.0L36.0 10.8L36.0 32.8L15.1 37.0L4.0 29.2z" fill="#eaf0fc" stroke="#2757c9" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- 바깥 정육면체의 뒤쪽 모서리: 유리 너머로 보이는 선 -->
+  <path d="M24.9 25.0L4.0 29.2M24.9 25.0L36.0 32.8M24.9 25.0L24.9 3.0" fill="none" stroke="#6f93e6" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- 안쪽 구조: 상자 안에 들어 있는 채워진 정육면체 -->
+  <path d="M13.3 23.8L17.9 27.1L17.9 17.9L13.3 14.6z" fill="#1b3f96" stroke="#1b3f96" stroke-width="0.6" stroke-linejoin="round"/>
+  <path d="M13.3 14.6L17.9 17.9L26.7 16.2L22.1 12.9z" fill="#6f93e6" stroke="#6f93e6" stroke-width="0.6" stroke-linejoin="round"/>
+  <path d="M17.9 27.1L17.9 17.9L26.7 16.2L26.7 25.4z" fill="#2757c9" stroke="#2757c9" stroke-width="0.6" stroke-linejoin="round"/>
 </svg>
