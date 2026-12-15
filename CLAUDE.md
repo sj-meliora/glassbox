@@ -12,7 +12,7 @@ FW가 관리하는 각종 자료구조(volume, stream 등)를 시각화해서 �
 
 - `REQUIREMENT.md`: 확정된 요구사항과 아직 결정하지 않은 사항을 정리한 문서.
 - `DESIGN.md`: 설계 결정(DP)을 기록한 문서.
-- `.claude/output-styles/fluent-korean.md`: 이 저장소에서 기본으로 사용하는 출력 스타일. `nightwatch-logbook`에서 가져왔다.
+- `.claude/output-styles/fluent-korean.md`: 이 저장소에서 기본으로 사용하는 출력 스타일.
 - `.claude/settings.json`: 위 출력 스타일을 기본값으로 지정하는 설정.
 
 ## 커밋과 PR 규칙
