@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glassbox</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+/* 배치: 브랜드 줄 → (왼쪽 세로 탭 | 선택한 요소의 화면). 요소의 화면은 elements/<id>/index.html을 iframe으로 끼워 넣는다.
+   밝은 단일 테마이며 외부 자원을 쓰지 않는다. 결정의 근거는 DESIGN.md의 DP-1에 있다. */
+:root {
+  color-scheme: light;
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --sunk: #eef1f5;
+  --line: #dfe4ea;
+  --ink: #17212d;
+  --muted: #5a6878;
+  --accent: #0E7C92;
+  --accent-soft: #e4f1f4;
+  --sans: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --fs-label: 0.8125rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.625rem;
+  --rail-w: 232px;
+}
+html { font-size: 16px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: var(--fs-base); line-height: 1.5; }
+h1, h2, p { margin: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: 1480px; margin: 0 auto; padding: 24px 16px; display: flex; flex-direction: column; gap: 22px; min-height: 100vh; box-sizing: border-box; }
+.label { font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.06em; color: var(--muted); }
+
+/* 브랜드 줄 */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 48px; height: 48px; flex: none; }
+.brand h1 { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.01em; }
+
+/* 왼쪽 세로 탭과 요소의 화면 */
+.body { flex: 1; display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+.rail { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.rail .label { padding: 0 14px; }
+.tabs { display: flex; flex-direction: column; gap: 2px; padding-right: 8px; border-right: 1px solid var(--line); }
+.tab {
+  font-size: var(--fs-lg); font-weight: 600; color: var(--ink);
+  border-left: 3px solid transparent; padding: 10px 14px; border-radius: 0 6px 6px 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.tab:hover { background: var(--sunk); }
+.tab[aria-selected="true"] { color: var(--accent); font-weight: 700; border-left-color: var(--accent); background: var(--accent-soft); }
+
+.panel { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
+.panel-head h2 { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.01em; }
+.panel-head a { font-size: var(--fs-sm); }
+.stage { flex: 1; min-height: 420px; position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.empty { padding: 24px; color: var(--muted); }
+
+/* 좁은 화면: 탭 영역을 요소의 화면 위에 둔다 */
+@media (max-width: 720px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .rail { position: static; max-height: none; }
+  .tabs { padding-right: 0; border-right: 0; }
+  .stage { min-height: 70vh; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <img src="icon.svg" alt="">
+      <h1>Glassbox</h1>
+    </div>
+  </header>
+
+  <div class="body">
+    <nav class="rail" aria-label="요소">
+      <span class="label" id="rail-label">요소</span>
+      <div class="tabs" id="tabs" role="tablist" aria-orientation="vertical" aria-labelledby="rail-label"></div>
+    </nav>
+    <main class="panel" id="panel" role="tabpanel">
+      <div class="panel-head">
+        <h2 id="panel-title"></h2>
+        <a id="panel-open" target="_blank" rel="noopener">새 창에서 열기</a>
+      </div>
+      <div class="stage" id="stage"></div>
+    </main>
+  </div>
+</div>
+
+<script src="elements.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var ELEMENTS = window.GLASSBOX_ELEMENTS || [];
+  var tabsEl = document.getElementById("tabs");
+  var panel = document.getElementById("panel");
+  var stage = document.getElementById("stage");
+  var frames = {};
+  var current = null;
+
+  if (!ELEMENTS.length) {
+    document.getElementById("panel-open").hidden = true;
+    var empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "표시할 요소가 없다. elements.js에 요소를 추가한다.";
+    stage.appendChild(empty);
+    return;
+  }
+
+  function find(id) {
+    return ELEMENTS.filter(function (e) { return e.id === id; })[0];
+  }
+  /* 파일을 직접 열었을 때에도 동작하도록 index.html까지 적는다 */
+  function srcOf(item) {
+    return "elements/" + encodeURIComponent(item.id) + "/index.html";
+  }
+
+  function select(id, focus) {
+    var item = find(id) || ELEMENTS[0];
+    current = item.id;
+    Array.prototype.forEach.call(tabsEl.children, function (b) {
+      var on = b.dataset.id === current;
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+      if (on && focus) b.focus();
+    });
+    panel.setAttribute("aria-labelledby", "tab-" + current);
+    document.getElementById("panel-title").textContent = item.name;
+    document.getElementById("panel-open").href = srcOf(item);
+
+    /* 요소의 화면은 처음 선택했을 때 읽고, 다른 탭으로 옮겨도 버리지 않고 숨겨 둔다.
+       다시 돌아왔을 때 요소 안에서 보던 상태가 그대로 남아 있게 하기 위해서다. */
+    if (!frames[current]) {
+      var f = document.createElement("iframe");
+      f.title = item.name;
+      f.src = srcOf(item);
+      frames[current] = f;
+      stage.appendChild(f);
+    }
+    Object.keys(frames).forEach(function (k) { frames[k].hidden = k !== current; });
+  }
+
+  ELEMENTS.forEach(function (item) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab";
+    b.id = "tab-" + item.id;
+    b.dataset.id = item.id;
+    b.textContent = item.name;
+    b.title = item.name;
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-controls", "panel");
+    b.addEventListener("click", function () { location.hash = item.id; select(item.id); });
+    tabsEl.appendChild(b);
+  });
+
+  /* 세로 탭이므로 위·아래 화살표로 이동한다 */
+  tabsEl.addEventListener("keydown", function (ev) {
+    var i = ELEMENTS.indexOf(find(current)), n = ELEMENTS.length, j;
+    if (ev.key === "ArrowDown") j = (i + 1) % n;
+    else if (ev.key === "ArrowUp") j = (i + n - 1) % n;
+    else if (ev.key === "Home") j = 0;
+    else if (ev.key === "End") j = n - 1;
+    else return;
+    ev.preventDefault();
+    location.hash = ELEMENTS[j].id;
+    select(ELEMENTS[j].id, true);
+  });
+
+  /* 선택한 탭은 주소의 # 뒤에 적어서, 주소를 공유하면 같은 요소가 열리게 한다 */
+  window.addEventListener("hashchange", function () { select(decodeURIComponent(location.hash.slice(1))); });
+  select(decodeURIComponent(location.hash.slice(1)));
+})();
+</script>
+</body>
+</html>

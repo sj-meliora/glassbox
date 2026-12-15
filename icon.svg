@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 240 240" role="img" aria-label="Glassbox">
+  <!-- 유리 상자: 바깥 정육면체의 윤곽. 유리면이 맞닿는 모서리이므로 꼭짓점을 둥글리지 않는다 -->
+  <path d="M120 22 L205 71 L205 169 L120 218 L35 169 L35 71 Z" fill="#0E7C92" fill-opacity="0.1" stroke="#0E7C92" stroke-width="10" stroke-linejoin="miter"/>
+  <!-- 바깥 정육면체의 앞쪽 모서리: 안쪽 구조를 가리지 않도록 일부만 그린다 -->
+  <path d="M35 71 L72 92 M205 71 L168 92 M120 218 L120 176" fill="none" stroke="#0E7C92" stroke-width="10" stroke-linecap="butt"/>
+  <!-- 안쪽 구조: 상자 안에 들어 있는 채워진 정육면체 -->
+  <path d="M120 82 L153 101 L120 120 L87 101 Z" fill="#F59E0B"/>
+  <path d="M87 101 L120 120 L120 158 L87 139 Z" fill="#D97706"/>
+  <path d="M153 101 L153 139 L120 158 L120 120 Z" fill="#B45309"/>
+</svg>
