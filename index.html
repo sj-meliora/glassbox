@@ -18,7 +18,6 @@
   --accent-soft: #eaf0fc;
   --faint: #b4bcc8;
   --sans: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
   --fs-label: 0.8125rem;
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
@@ -48,15 +47,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .rail .label { padding: 0 14px; }
 .tabs { display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--line); }
 .tab {
-  font-family: var(--mono); font-size: var(--fs-lg); font-weight: 600; color: var(--muted);
+  font-size: var(--fs-lg); font-weight: 600; color: var(--ink);
   border-right: 3px solid transparent; margin-right: -1px; padding: 10px 14px; border-radius: 6px 0 0 6px;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.tab:hover { color: var(--ink); background: var(--sunk); }
-.tab[aria-selected="true"] { color: var(--accent); border-right-color: var(--accent); background: var(--accent-soft); }
+.tab:hover { background: var(--sunk); }
+.tab[aria-selected="true"] { color: var(--accent); font-weight: 700; border-right-color: var(--accent); background: var(--accent-soft); }
 
 .panel { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.panel-head h2 { font-family: var(--mono); font-size: var(--fs-xl); font-weight: 700; }
+.panel-head h2 { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.01em; }
 .panel-head p { color: var(--muted); }
 .stage { min-height: 420px; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; color: var(--muted); border-style: dashed; border-color: var(--faint); }
 
