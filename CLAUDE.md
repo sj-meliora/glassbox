@@ -8,10 +8,11 @@ FW가 관리하는 각종 자료구조(volume, stream 등)를 시각화해서 �
 
 ## 현재 상태
 
-저장소를 만들고 초기 설정을 넣은 뒤 요구사항을 정리하고 있는 단계다. 설계는 아직 정리하지 않았고, 구현한 내용도 없다.
+요구사항을 정리했고, 사내의 정보가 없어도 정할 수 있는 설계부터 정리하고 있는 단계다. 구현한 내용은 아직 없다.
 
 - `REQUIREMENT.md`: 확정된 요구사항과 아직 결정하지 않은 사항을 정리한 문서.
-- `.claude/output-styles/fluent-korean.md`: 이 저장소에서 기본으로 사용하는 출력 스타일. `nightwatch-logbook`에서 가져왔다.
+- `DESIGN.md`: 설계 결정(DP)을 기록한 문서.
+- `.claude/output-styles/fluent-korean.md`: 이 저장소에서 기본으로 사용하는 출력 스타일.
 - `.claude/settings.json`: 위 출력 스타일을 기본값으로 지정하는 설정.
 
 ## 커밋과 PR 규칙
