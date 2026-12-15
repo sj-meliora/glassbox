@@ -16,8 +16,8 @@
   --line: #dfe4ea;
   --ink: #17212d;
   --muted: #5a6878;
-  --accent: #2757c9;
-  --accent-soft: #eaf0fc;
+  --accent: #0E7C92;
+  --accent-soft: #e4f1f4;
   --sans: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --fs-label: 0.8125rem;
   --fs-sm: 0.875rem;
@@ -45,14 +45,14 @@ a { color: var(--accent); }
 .body { flex: 1; display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); gap: 22px; align-items: stretch; }
 .rail { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
 .rail .label { padding: 0 14px; }
-.tabs { display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--line); }
+.tabs { display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--line); }
 .tab {
   font-size: var(--fs-lg); font-weight: 600; color: var(--ink);
-  border-right: 3px solid transparent; margin-right: -1px; padding: 10px 14px; border-radius: 6px 0 0 6px;
+  border-left: 3px solid transparent; margin-left: -1px; padding: 10px 14px; border-radius: 0 6px 6px 0;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .tab:hover { background: var(--sunk); }
-.tab[aria-selected="true"] { color: var(--accent); font-weight: 700; border-right-color: var(--accent); background: var(--accent-soft); }
+.tab[aria-selected="true"] { color: var(--accent); font-weight: 700; border-left-color: var(--accent); background: var(--accent-soft); }
 
 .panel { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
