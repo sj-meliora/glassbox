@@ -13,7 +13,7 @@ FW가 관리하는 각종 자료구조(volume, stream 등)를 시각화해서 �
 - `REQUIREMENT.md`: 확정된 요구사항과 아직 결정하지 않은 사항을 정리한 문서.
 - `DESIGN.md`: 설계 결정(DP)을 기록한 문서.
 - `index.html`: 대시보드의 루트 화면. 왼쪽의 탭에서 선택한 요소의 화면을 `iframe`으로 끼워 넣는다(DP-1).
-- `symbol.svg`: 심볼.
+- `icon.svg`: 심볼.
 - `elements.js`: 요소 목록. 탭은 이 목록으로부터 그린다.
 - `elements/<id>/index.html`: 요소의 화면. 지금 있는 `volume`과 `stream`은 예시로 지은 것이다.
 - `.claude/output-styles/fluent-korean.md`: 이 저장소에서 기본으로 사용하는 출력 스타일.
